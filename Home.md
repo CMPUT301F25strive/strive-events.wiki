@@ -11,6 +11,7 @@
 | jcchang1 | Matthew Chang  |
 | njoshi4  | Nikhil Joshi |
 | wyangyan | Willam Yang Yang |
+| zhexuan3 | Zhexuan Dai |
 
 
 ***
