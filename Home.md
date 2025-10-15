@@ -7,7 +7,7 @@
 | CCID   | Name   |
 |---------|--------|
 | jrappel | Jack Rappel |
-| tyson 3 | Tyson Lu |
+| tyson3 | Tyson Lu |
 | jcchang1 | Matthew Chang  |
 | njoshi4  | Nikhil Joshi |
 | wyangyan | Willam Yang Yang |
