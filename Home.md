@@ -7,7 +7,8 @@
 | CCID   | Name   |
 |---------|--------|
 | jrappel | Jack Rappel |
-| tyson 3 | Tyson |
+| tyson 3 | Tyson Lu |
+| jcchang1 | Matthew Chang  |
 ***
 
 ### **Part 2:**
