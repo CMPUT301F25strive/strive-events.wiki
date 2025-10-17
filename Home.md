@@ -15,12 +15,14 @@
 
 ***
 
-### **Part 2 Completed Milestones**
+## Completed Milestones
+
+### **Part 2:**
 Link to  Backlog: https://github.com/orgs/CMPUT301F25strive/projects/1
 
 Link to design: https://www.figma.com/design/mUWnxNTEm7lHWPwP0zyvfE/Strive-Events?node-id=0-1&t=71pZ9O0WgKush4Oa-0
 
-### **Part 3 Completed Milestones**
+### **Part 3:**
 
 
-### **Part 4 Completed Milestones**
+### **Part 4:**
