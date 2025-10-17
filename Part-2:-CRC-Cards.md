@@ -89,3 +89,22 @@
 | **AdminController** | Remove events/profiles/images<br>Review logs and data<br>Moderate violations | EventRepository, ProfileRepository, ImageStorage, NotificationLog |
 
 ---
+
+## Persistence
+
+### EventRepository
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventRepository** | CRUD for events, waiting lists, invitations<br>Query and export data (CSV) | Event, WaitingList, Invitation |
+
+### ProfileRepository
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **ProfileRepository** | CRUD for entrant and organizer profiles<br>Search/browse for admin | EntrantProfile, OrganizerProfile |
+
+### ImageStorage
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **ImageStorage** | Upload, retrieve, and delete event posters<br>List and filter images for admin | ImageAsset, EventController, AdminController |
+
+---
