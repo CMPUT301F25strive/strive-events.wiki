@@ -90,7 +90,7 @@
 
 ---
 
-## Persistence
+# Persistence
 
 ### EventRepository
 | **Class** | **Responsibilities** | **Collaborators** |
