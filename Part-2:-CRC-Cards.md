@@ -38,3 +38,55 @@
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **ImageAsset** | - Store uploaded poster metadata (id, mimeType, storagePath)<br>- Retrieve or delete poster | ImageStorage |
+
+---
+
+## Controllers & Services
+
+### EventController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventController** | - Create/update events<br>- Generate event QR codes<br>- Fetch and filter event lists<br>- Assign poster images | EventRepository, QRCodeService, ImageStorage, OrganizerProfile |
+
+### WaitingListController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Handle geo restrictions | Event, WaitingList, GeoService, EventRepository, ProfileRepository |
+
+### LotteryController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **LotteryController** | - Randomly draw N entrants<br>- Create Invitations<br>- Redraw replacements<br>- Finalize and export results | Event, WaitingList, Invitation, EventRepository, NotificationService |
+
+### InvitationController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **InvitationController** | - Manage acceptance/decline<br>- Trigger replacement draws<br>- Enforce deadlines | LotteryController, EventRepository, NotificationService |
+
+### NotificationService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **NotificationService** | - Send win/lose notifications<br>- Send messages to entrants<br>- Respect opt-outs<br>- Log notifications | ProfileRepository, NotificationLog, OrganizerProfile, AdminController |
+
+### QRCodeService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **QRCodeService** | - Generate/parse QR codes for events<br>- Handle scanned links | EventController, ImageStorage |
+
+### GeoService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **GeoService** | - Retrieve and verify entrant location<br>- Enforce geolocation requirements | WaitingListController |
+
+### DeviceIdentityService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **DeviceIdentityService** | - Generate unique device identity<br>- Provide token for login-free sessions | EntrantProfile, ProfileRepository |
+
+### AdminController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminController** | - Remove events/profiles/images<br>- Review logs and data<br>- Moderate violations | EventRepository, ProfileRepository, ImageStorage, NotificationLog |
+
+---
+
