@@ -1,4 +1,7 @@
 # Welcome to the strive-events wiki!
+[Project Description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
+
+We want a mobile application where people can sign up for events at community centres that are popular and fill up fast. We want to allow people with limitations such as work, disability, etc. to be able to sign up for these events fairly and not have to sit refreshing a webpage until they can get a chance at reserving a spot.
 
 ***
 
