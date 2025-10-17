@@ -15,7 +15,7 @@
 
 ***
 
-## Completed Milestones
+# Completed Milestones
 
 ### **Part 2:**
 Link to  Backlog: https://github.com/orgs/CMPUT301F25strive/projects/1
