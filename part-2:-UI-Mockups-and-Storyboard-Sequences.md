@@ -1,4 +1,4 @@
-
+[Figma link to our projects](https://www.figma.com/design/mUWnxNTEm7lHWPwP0zyvfE/Strive-Events?node-id=0-1&p=f&t=cjZTMNbhNKsIC8ZP-0)
 # UI Mockups 
 <img width="100%" alt="UI mockup" src="https://github.com/user-attachments/assets/7bdaeb32-9ade-4d75-8a19-5a6378e7e81a" />
 
