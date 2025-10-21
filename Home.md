@@ -10,7 +10,7 @@ We want a mobile application where people can sign up for events at community ce
 | CCID   | Name   |
 |---------|--------|
 | jrappel | Jack Rappel |
-| tyson3 | Tyson Lu |
+| tyson3 | Tyson Luu |
 | jcchang1 | Matthew Chang  |
 | njoshi4  | Nikhil Joshi |
 | wyangyan | Willam Yang Yang |
