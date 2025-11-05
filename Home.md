@@ -31,4 +31,4 @@ We want a mobile application where people can sign up for events at community ce
 ### **Part 4:**
 
 ### **Useful links:**
-- [FireStore](https://console.firebase.google.com/project/eventlottery-962f4/firestore/databases/-default-/data/)
+- [Firebase](https://console.firebase.google.com/project/eventlottery-962f4/firestore/databases/-default-/data/)
