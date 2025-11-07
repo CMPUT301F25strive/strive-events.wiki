@@ -1,5 +1,6 @@
 [Figma link to project](https://www.figma.com/design/mUWnxNTEm7lHWPwP0zyvfE/Strive-Events?node-id=0-1&p=f&t=XAhGkGFA6iu8aHIi-0)
 
+# How we addressed the feedbacks
 **1. Instead of clustering user stories with (01.01.01, 01.01.02 and 01.06.01 and more), separate it out. I assume you will not have your button be labelled as “Leave / Join Waiting List / Sign Up / decline, so create separate UI storyboards showcasing each button separately.**
 
 We separate the merged UI into different pages.
@@ -35,6 +36,12 @@ A new activity has been added. It's alike the album in the phone, where admin ca
 **9. How do you send notifications to all  selected entrants/ waiting list/ cancelled entrants (US 02.07.01/02/03) ? From your UI, I can only assume you are sending it to people you are selecting.**
 
 On the sending notification page, we will have buttons of 2 pre-selected groups, where organizers can click on that, and it automatically selects all the people in that group. Otherwise, organizers can choose to send notifications to individuals he/she wish to sends.
+
+
+# UI mockups
+New pages are added at the bottom.
+
+<img width="100%" alt="UI mockup-5" src="https://github.com/user-attachments/assets/a8f62f7d-6b33-45e3-9203-8ccdfa6b2b3e" />
 
 # StoryBoard Sequence for entrants
 <img width="100%" alt="User flow for entrant-4" src="https://github.com/user-attachments/assets/bae77023-f3dd-487e-99d8-1b74e25e5a7e" />
