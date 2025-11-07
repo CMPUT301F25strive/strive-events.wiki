@@ -7,6 +7,6 @@ We got together on a discord call on Oct. 22nd to discuss splitting up part 3 of
 We got together in the lab session on Oct. 28th. There we discussed our next steps in order to get a working demo. This included integrating Firebase to our code and finishing the UI. After discussion we broke with the goal of a working Firebase and UI by next lab. The UI code split was the same as the previous week.
 
 ### Week 3: November 4th to November 7th 2025
-We got together in the lab session on Nov. 4th. There we discussed how we would finish part 3 of the project as we had two working but separate demos for the UI and the backend with Firebase. After confirming TA feedback we broke with the goal of merging the 2 demos.
+We got together in the lab session on Nov. 4th. There we discussed how we would finish part 3 of the project as we had two working but separate demos for the UI and the backend with Firebase. After confirming TA feedback we broke with the goal of merging the 2 demos. Jack and William complete this merge together.
 
 We got together in Rutherford library on Nov. 6th to finish the last parts of part 3 of the project. Working together we managed to finish most of the project getting a working UI and backend for Registration, Profile settings and viewing Events. This work was done collectively with everyone participating.
