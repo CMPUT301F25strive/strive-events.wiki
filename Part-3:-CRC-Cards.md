@@ -126,3 +126,25 @@
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **ProfileUiState** | - Value object backing the profile feed and the states of ui for the profile | - Profile |
+
+# Admin Fragments & States
+
+### AdminEditProfileFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- ProfileRepository<br>- EventRepository |
+
+### AdminEntrantAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminEntrantAdapter** | - RecyclerView adapter that lists of all entrants for admin moderation | - Profile |
+
+### AdminEntrantsFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- ProfileRepository<br>- EventRepository|
+
+### AdminGate
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- ProfileRepository<br>- RepositoryProvider|
