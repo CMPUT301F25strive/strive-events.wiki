@@ -9,11 +9,6 @@
 |------------|----------------------|-------------------|
 | **RegistrationWindow** | - Store `openAt`, `closeAt`<br>- Validate if current date is within window | - Event |
 
-### WaitingList
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **WaitingList** | - Join/leave entrants for one event<br>- Track all, selected, and cancelled entrants<br>- Provide entrant count for event | - EntrantProfile<br>- Event |
-
 ### Profile
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
