@@ -2,7 +2,7 @@
 ### Event
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **Event** | - Hold event info: id, name, desc, venue, schedule, capacity, price, registration window, organizerId, posterId, geoRequired<br>- Expose computed status (`REG_OPEN`, `REG_CLOSED`, `DRAWN`, `FINALIZED`) | - RegistrationWindow<br>- WaitingList<br>- OrganizerProfile<br>- ImageAsset |
+| **Event** | - Hold event info: id, title, organizer name, description, venue, schedule, capacity, spots remaining, status, registration window<br>- Expose computed status (`REG_OPEN`, `REG_CLOSED`, `DRAWN`, `FINALIZED`)<br>- Stores waiting list & attendees list | - RegistrationWindow<br>- FirebaseEventRepository<br>- ImageAsset |
 
 ### RegistrationWindow
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -12,18 +12,17 @@
 ### Profile
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **Profile** | - Store user info (name, email, phone, deviceId, preferences, history, role)<br>- Update personal information or delete profile | - FirebaseProfileRepository<br>-  WaitingListController |
-
+| **Profile** | - Store user info (name, email, phone, deviceId, preferences, history, role)<br>- Manages the updating of the users information  | - FirebaseProfileRepository |
 
 ### LotterySystem
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements | - WaitingList |
+| **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements |  |
 
 ### InvitationService
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **InvitationService** | - Manage acceptance/decline<br>- Sends out notifications to the winning candidates | - PushNotificationService<br>- EventRepository<br>- ProfileRepository |
+| **InvitationService** | - Manage acceptance/decline<br>- Sends out notifications to the winning candidates | - PushNotificationService<br>- FirebaseEventRepository<br>- FirebaseProfileRepository |
 
 ### PushNotificationService
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -42,7 +41,7 @@
 ### WaitingListController
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Handle geo restrictions | - Event<br>- GeoService<br>- EventRepository<br>- ProfileRepository |
+| **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Checks if users are in the waiting list | - Event<br>- GeoService<br>- FirebaseEventRepository<br>- FirebaseProfileRepository |
 
 ### QRCodeService
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -57,12 +56,7 @@
 ### DeviceIdentityService
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **DeviceIdentityService** | - Generate unique device identity<br>- Provide token for login-free sessions | - EntrantProfile<br>- ProfileRepository |
-
-### AdminController
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **AdminController** | - Remove events/profiles/images<br>- Review logs and data<br>- Moderate violations | - EventRepository<br>- ProfileRepository<br>- ImageStorage<br>- NotificationLog |
+| **DeviceIdentityService** | - Generate unique device identity<br>- Provide token for login-free sessions | - Profile<br>- FirebaseProfileRepository |
 
 ---
 
@@ -71,17 +65,17 @@
 ### FirebaseEventRepository
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **FirebaseEventRepository** | - CRUD for events, waiting lists, invitations<br>- Query and export data (CSV) | - Event<br>- WaitingList<br>- Invitation |
+| **FirebaseEventRepository** | - CRUD for events, waiting lists, invitations<br>- Query and export data (CSV) | - Event |
 
 ### FirebaseProfileRepository
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **FirebaseProfileRepository** | - CRUD for entrant and organizer profiles<br>- Search/browse for admin | - EntrantProfile<br>- OrganizerProfile |
+| **FirebaseProfileRepository** | - CRUD for entrant and organizer profiles<br>- Search/browse for admin | - Profile |
 
 ### ImageStorage
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ImageStorage** | - Upload, retrieve, and delete event posters<br>- List and filter images for admin | - ImageAsset<br>- EventController<br>- AdminController |
+| **ImageStorage** | - Upload, retrieve, and delete event posters<br>- List and filter images for admin | - ImageAsset<br>- Event |
 
 ### RepositoryProvider
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -115,12 +109,12 @@
 ### ProfileEditFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ProfileEditFragment** | - Displays the fragment that allows users to edit their personal information | - Profile<br>- ProfileRepository<br>- RepositoryProvider |
+| **ProfileEditFragment** | - Displays the fragment that allows users to edit their personal information | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider |
 
 ### ProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- ProfileRepository<br>- RepositoryProvider|
+| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider|
 
 ### ProfileUiState
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -132,7 +126,7 @@
 ### AdminEditProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- ProfileRepository<br>- EventRepository |
+| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository |
 
 ### AdminEntrantAdapter
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -142,9 +136,9 @@
 ### AdminEntrantsFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- ProfileRepository<br>- EventRepository|
+| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository|
 
 ### AdminGate
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- ProfileRepository<br>- RepositoryProvider|
+| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider|
