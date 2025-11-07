@@ -8,7 +8,7 @@ We separate the merged UI into different pages.
 
 Not addressed yet.
 
-**3. I’ve noticed how you have some tabs for waiting list, pending and history. Show individual UI for each of them or you have mentioned in your acceptance criteria that if you don’t have any history, then you’ll show the “No history events available” page. Include that in your UI. **
+**3. I’ve noticed how you have some tabs for waiting list, pending and history. Show individual UI for each of them or you have mentioned in your acceptance criteria that if you don’t have any history, then you’ll show the “No history events available” page. Include that in your UI.**
 
 We separate individual UI for each term.
 
