@@ -6,7 +6,7 @@ We separate the merged UI into different pages.
 
 **2. Given one of your user stories is to filter events based on my interests (which you have dealt with by having categories), why don’t you create a few tags for some of the events which you can sort by? While also displaying them on the event Home Screen such as “Sports”,”Art” or whatever categories you have. Categories don’t need a mandatory inclusion but you can show some events to have categories label**
 
-Not addressed yet. Our plan is to ask organizers choose tag when creating the events
+Not addressed yet, because creating events is not in our part 3 checkpoint. Our plan is to ask organizers choose tag when creating the events
 
 **3. I’ve noticed how you have some tabs for waiting list, pending and history. Show individual UI for each of them or you have mentioned in your acceptance criteria that if you don’t have any history, then you’ll show the “No history events available” page. Include that in your UI.**
 
