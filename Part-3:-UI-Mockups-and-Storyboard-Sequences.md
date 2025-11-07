@@ -55,5 +55,5 @@ New pages are added at the bottom.
 
 
 # StoryBoard Sequence for Admins
-<img width="100%" alt="Admin flow-2" src="https://github.com/user-attachments/assets/ecccabee-7176-4bd5-81d3-9cf0e57c4385" />
+<img width="100%" alt="Admin flow-3" src="https://github.com/user-attachments/assets/f96f16e2-106d-466f-ba20-81911b050def" />
 
