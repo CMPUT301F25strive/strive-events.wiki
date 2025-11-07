@@ -33,7 +33,7 @@ Typo has been fixed.
 A new activity has been added. It's alike the album in the phone, where admin can browser all the images that user uploaded. Clicking will enlarge the image, and admin can choose to delete the images.
 
 # StoryBoard Sequence for entrants
-<img width="100%"  alt="User flow for entrant-2" src="https://github.com/user-attachments/assets/7423b7ba-7590-4575-9c37-1431c8606c2d" />
+<img width="100%" alt="User flow for entrant-4" src="https://github.com/user-attachments/assets/bae77023-f3dd-487e-99d8-1b74e25e5a7e" />
 
 # StoryBoard Sequence for organizers
 <img width="100%" alt="Organizer workflow-2" src="https://github.com/user-attachments/assets/fdc81600-e004-4297-b95c-f76d316b4d40" />
