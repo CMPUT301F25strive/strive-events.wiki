@@ -1,7 +1,7 @@
 # Strive's Sprint
 
 ### Week 1 : October 21nd to October 27th 2025
-We got together on a discord call on Oct. 22nd to discuss splitting up part 3 of the project. We came up with some important CRC cards to integrate into our codebase such as Event, WaitingList, EntrantProfile, OrganizerProfile,  AdminProfile, Invitation, EventController, WaitingListController, InvitationController, Admin Controller, EventRepository, ProfileRepository. We also decide on splitting the UI off aswell. Our goal is to have these done for the next lab session. Mathew and Nikhil worked on the UI while Jack, Tyson, William and Zhexuan worked on the code.
+We got together on a discord call on Oct. 22nd to discuss splitting up part 3 of the project. We came up with some important CRC cards to integrate into our codebase such as Event, WaitingList, EntrantProfile, OrganizerProfile,  AdminProfile, Invitation, EventController, WaitingListController, InvitationController, Admin Controller, EventRepository, ProfileRepository. We also decide on splitting the UI off aswell. Our goal is to have these done for the next lab session. Mathew and Nikhil worked on the UI while Jack, Tyson, William and Zhexuan worked on the code. Jack specifically worked on Event and EventRepository as well as starting the UML.
 
 ### Week 2 : October 28th to November 3rd 2025
 We got together in the lab session on Oct. 28th. There we discussed our next steps in order to get a working demo. This included integrating Firebase to our code and finishing the UI. After discussion we broke with the goal of a working Firebase and UI by next lab. The UI code split was the same as the previous week.
