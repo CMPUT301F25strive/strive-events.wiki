@@ -29,6 +29,7 @@ We want a mobile application where people can sign up for events at community ce
 - [UML](https://github.com/CMPUT301F25strive/strive-events/wiki/Part-3:-UML-Class-Diagram)
 - [UI Design](https://github.com/CMPUT301F25strive/strive-events/wiki/Part-3:-UI-Mockups-and-Storyboard-Sequences)
 - [Sprint](https://github.com/CMPUT301F25strive/strive-events/wiki/Sprint)
+- [CRC Cards](https://github.com/CMPUT301F25strive/strive-events/wiki/Part-3:-CRC-Cards)
 
 ### **Part 4:**
 
