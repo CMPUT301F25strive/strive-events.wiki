@@ -37,6 +37,9 @@ A new activity has been added. It's alike the album in the phone, where admin ca
 
 On the sending notification page, we will have buttons of 2 pre-selected groups, where organizers can click on that, and it automatically selects all the people in that group. Otherwise, organizers can choose to send notifications to individuals he/she wish to sends.
 
+**10. You can consider having separate options for notifications setting, where you treat every type of notification as an option. (US 01.04.01, US 01.04.02, US 01.04.03)**
+We added different notifications setting, user can choose to receive notifications from (Organizers/Admins, winning the lottery, losing the lottery). To be implemented in part 4.
+
 
 # UI mockups
 New pages are added at the bottom.
