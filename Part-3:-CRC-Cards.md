@@ -1,4 +1,4 @@
-# Core Entities
+### Core Entities
 ### Event
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
