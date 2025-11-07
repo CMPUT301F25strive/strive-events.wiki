@@ -98,7 +98,7 @@
 ### EventDetailFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **EventDetailFragment** | - Displays the details for the specific event clicked<br>- Deletion of event and join/leave event | - Event<br>- EntrantEventListFragment<br>- FirebaseEventRepository|
+| **EventDetailFragment** | - Displays the details for the specific event clicked<br>- Deletion of event and join/leave event | - Event<br>- EntrantEventListFragment<br>- FirebaseEventRepository |
 
 ### EventListAdapter
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -118,7 +118,7 @@
 ### ProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- MainActivity|
+| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- MainActivity |
 
 ### ProfileGuidelinesFragment
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -133,7 +133,7 @@
 ### WelcomeFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **WelcomeFragment** | - Displays the fragment of the welcome page<br>- Handles auto login if user already register<br>- Registers new users | - FirebaseProfileRepository<br>- MainActivity<br>- EntrantEventListFragment<br>- ProfileFragment<br>- AdminEntrantFragment|
+| **WelcomeFragment** | - Displays the fragment of the welcome page<br>- Handles auto login if user already register<br>- Registers new users | - FirebaseProfileRepository<br>- MainActivity<br>- EntrantEventListFragment<br>- ProfileFragment<br>- AdminEntrantFragment |
 
 # Admin Fragments & States
 
@@ -150,9 +150,9 @@
 ### AdminEntrantsFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEditProfileFragment|
+| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEditProfileFragment |
 
 ### AdminGate
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- AdminEntrantFragment<br>- EventDetailFragment|
+| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- AdminEntrantFragment<br>- EventDetailFragment |
