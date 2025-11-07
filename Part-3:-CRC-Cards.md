@@ -19,15 +19,21 @@
 |------------|----------------------|-------------------|
 | **Profile** | - Store user info (name, email, phone, deviceId, preferences, history, role)<br>- Update personal information or delete profile | - FirebaseProfileRepository<br>-  WaitingListController |
 
-### Invitation
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **Invitation** | - Represent entrant’s invitation to event (`PENDING`, `ACCEPTED`, `DECLINED`, etc.)<br> - Record timestamps and reasons | - EntrantProfile<br>- Event<br>- NotificationService |
 
-### NotificationLog
+### LotterySystem
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **NotificationLog** | - Store notifications sent (who, what, when, channel)<br>- Allow admin review | - NotificationService<br>- AdminController |
+| **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements | - WaitingList |
+
+### InvitationService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **InvitationService** | - Manage acceptance/decline<br>- Sends out notifications to the winning candidates | - PushNotificationService<br>- EventRepository<br>- ProfileRepository |
+
+### PushNotificationService
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **PushNotificationService** | - Send win/lose notifications<br>- Send messages to entrants<br>- Respect opt-outs | - InvitationService |
 
 ### ImageAsset
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -42,21 +48,6 @@
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Handle geo restrictions | - Event<br>- GeoService<br>- EventRepository<br>- ProfileRepository |
-
-### LotteryController
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **LotteryController** | - Randomly draw N entrants<br>Create Invitations<br>- Redraw replacements<br>- Finalize and export results | - Event<br> -WaitingList<br> - Invitation<br>- EventRepository<br>- NotificationService |
-
-### InvitationController
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **InvitationController** | - Manage acceptance/decline<br>- Trigger replacement draws<br>Enforce deadlines | - LotteryController<br>- EventRepository<br>- NotificationService |
-
-### NotificationService
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **NotificationService** | - Send win/lose notifications<br>- Send messages to entrants<br>- Respect opt-outs<br>- Log notifications | - ProfileRepository<br>- NotificationLog<br>- OrganizerProfile<br>- AdminController |
 
 ### QRCodeService
 | **Class** | **Responsibilities** | **Collaborators** |
