@@ -32,6 +32,10 @@ Typo has been fixed.
 
 A new activity has been added. It's alike the album in the phone, where admin can browser all the images that user uploaded. Clicking will enlarge the image, and admin can choose to delete the images.
 
+**9. How do you send notifications to all  selected entrants/ waiting list/ cancelled entrants (US 02.07.01/02/03) ? From your UI, I can only assume you are sending it to people you are selecting.**
+
+On the sending notification page, we will have buttons of 2 pre-selected groups, where organizers can click on that, and it automatically selects all the people in that group. Otherwise, organizers can choose to send notifications to individuals he/she wish to sends.
+
 # StoryBoard Sequence for entrants
 <img width="100%" alt="User flow for entrant-4" src="https://github.com/user-attachments/assets/bae77023-f3dd-487e-99d8-1b74e25e5a7e" />
 
