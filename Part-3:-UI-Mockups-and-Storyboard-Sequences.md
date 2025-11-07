@@ -47,12 +47,12 @@ New pages are added at the bottom.
 <img width="100%" alt="UI mockup-5" src="https://github.com/user-attachments/assets/a8f62f7d-6b33-45e3-9203-8ccdfa6b2b3e" />
 
 # StoryBoard Sequence for entrants
-<img width="100%" alt="User flow for entrant-4" src="https://github.com/user-attachments/assets/bae77023-f3dd-487e-99d8-1b74e25e5a7e" />
+<img width="100%" alt="User flow for entrant-5" src="https://github.com/user-attachments/assets/262fc8ef-4231-4aa5-aca1-cb2357671f46" />
 
 # StoryBoard Sequence for organizers
-<img width="100%" alt="Organizer workflow-2" src="https://github.com/user-attachments/assets/fdc81600-e004-4297-b95c-f76d316b4d40" />
+<img width="100%" alt="Organizer workflow-2" src="https://github.com/user-attachments/assets/60fe4e19-f186-4338-9dc1-d06aa8a248ed" />
+
 
 # StoryBoard Sequence for Admins
-<img width="100%" alt="Admin flow" src="https://github.com/user-attachments/assets/3a2dbd72-623c-4e77-a1c0-2f150fc08a98" />
-
+<img width="100%" alt="Admin flow-2" src="https://github.com/user-attachments/assets/ecccabee-7176-4bd5-81d3-9cf0e57c4385" />
 
