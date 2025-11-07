@@ -44,7 +44,8 @@ We added different notifications setting, user can choose to receive notificatio
 # UI mockups
 New pages are added at the bottom.
 
-<img width="100%" alt="UI mockup-5" src="https://github.com/user-attachments/assets/a8f62f7d-6b33-45e3-9203-8ccdfa6b2b3e" />
+<img width="100%" alt="UI mockup-6" src="https://github.com/user-attachments/assets/c3ca415a-3ab1-4360-b442-8316120162f5" />
+
 
 # StoryBoard Sequence for entrants
 <img width="100%" alt="User flow for entrant-5" src="https://github.com/user-attachments/assets/262fc8ef-4231-4aa5-aca1-cb2357671f46" />
