@@ -93,7 +93,7 @@
 ### EntrantEventListFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **EntrantEventListFragment** | - Displays home feed that shows all the joinable events | - Event<br>- EventListAdapter<br>- MainActivity<br>- WelcomeFragment<br>- ProfileFragment |
+| **EntrantEventListFragment** | - Displays home feed that shows all the joinable events | - Event<br>- EventListAdapter<br>- MainActivity<br>- WelcomeFragment<br>- ProfileFragment<br>- EventDetailFragment|
 
 ### EventDetailFragment
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -109,6 +109,11 @@
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **EventListUiState** | - Value object backing the entrant event feed and the states of ui for the list of events | - Event<br>- EntrantEventListFragment |
+
+### MyEventsFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **MyEventsFragment** | - Displays the fragment that shows the events that the user has joined | - Event<br>- EntrantEventListFragment<br>- EventDetailFragment |
 
 ### ProfileEditFragment
 | **Class** | **Responsibilities** | **Collaborators** |
