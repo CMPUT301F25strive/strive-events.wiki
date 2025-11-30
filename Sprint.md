@@ -12,3 +12,15 @@ We got together in the lab session on Oct. 28th. There we discussed our next ste
 We got together in the lab session on Nov. 4th. There we discussed how we would finish part 3 of the project as we had two working but separate demos for the UI and the backend with Firebase. After confirming TA feedback we broke with the goal of merging the 2 demos. Jack and William complete this merge together.
 
 We got together in Rutherford library on Nov. 6th to finish the last parts of part 3 of the project. Working together we managed to finish most of the project getting a working UI and backend for Registration, Profile settings and viewing Events as well as some more unit testing. This work was done collectively with everyone participating.
+### Part 4
+### Week 4: November 8th to November 10th 2025
+Reading Week
+
+### Week 5: November 11th to November 17th 2025
+Reading Week
+
+### Week 6: November 18th to November 24th 2025
+We got together in the lab session on Nov. 18th. There we discussed how we would continue to finish part 4 of the project and reviewed the feedback we received on part 3. Jack got QR code generation working on event creation as well as QR code scanning.
+
+### Week 7: November 25th to December 1st 2025
+We got together in the lab session on Nov. 25th. There we discussed how we would finish part 4 of the project and divided up all remaining backlog items. Jack added additional QR code functionality as well as updating both the UML and CRC cards. 
