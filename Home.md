@@ -36,6 +36,7 @@ We want a mobile application where people can sign up for events at community ce
 - [Backlog](https://github.com/orgs/CMPUT301F25strive/projects/1)
 - [UML](https://github.com/CMPUT301F25strive/strive-events/wiki/Part-4:-UML-Class-Diagram)
 - [Sprint](https://github.com/CMPUT301F25strive/strive-events/wiki/Sprint)
+- [CRC Cards](https://github.com/CMPUT301F25strive/strive-events/wiki/Part-4:-CRC-Cards)
 
 ### **Useful links:**
 - [Firebase](https://console.firebase.google.com/project/eventlottery-962f4/firestore/databases/-default-/data/)
