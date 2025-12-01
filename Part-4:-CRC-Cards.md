@@ -12,7 +12,7 @@
 ### LotterySystem
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements |  |
+| **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements | -EventRepository<br>- InvitationService |
 
 
 ---
