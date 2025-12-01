@@ -173,6 +173,21 @@
 
 # Organizer 
 
+### ChosenEntrantAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **ChosenEntrantAdapter** | - Adapter that lists of all the chosen entrants | - ChosenEntrantsFragment<br>- FinalListFragment<br>- ProfileRepository |
+
+### ChosenEntrantsFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **ChosenEntrantsFragment** | - Fragment for all of the chosen entrants | - ChosenEntrantAdapter<br>- EventRepository<br>- ProfileRepository|
+
+### FinalListFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **FinalListFragment** | - Fragment for all of the finalist entrants | - ChosenEntrantAdapter<br>- EventRepository<br>- ProfileRepository|
+
 ### OrganizerAccessCache
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
@@ -182,6 +197,11 @@
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **OrganizerGate** | - Utility to determine if the current device belongs to an organizer| - Profile<br>- ProfileRepository<br>- RepositoryProvider<br>- EventDetailFragment |
+
+### OrganizerWaitingListFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **OrganizerWaitingListFragment** | - Fragment for organizers to view different waiting lists | - EventRepository<br>- ProfileRepository<br>- WaitingListAdapter |
 
 # Admin Fragments & States
 
