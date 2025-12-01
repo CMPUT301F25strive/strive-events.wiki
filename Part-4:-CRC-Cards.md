@@ -85,7 +85,17 @@
 ### NotificationData
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **NotificationData** | - Store notification date | - PushNotificationService|
+| **NotificationData** | - Store notification data | - PushNotificationService|
+
+### NotificationRepository
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **NotificationRepository** | - Store notifications | - NotificationLogEntry |
+
+### NotificationLogEntry
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **NotificationLogEntry** | - Store notification data | - NotificationRepository|
 
 ---
 
@@ -248,4 +258,4 @@
 ### AdminNotificationsFragment 
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminNotificationsFragment ** | - Fragment for admins to view all notifications | - AdminNotificationAdapter<br>- NotificationRepository |
+| **AdminNotificationsFragment** | - Fragment for admins to view all notifications | - AdminNotificationAdapter<br>- NotificationRepository |
