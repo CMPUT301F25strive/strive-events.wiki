@@ -205,6 +205,11 @@
 
 # Admin Fragments & States
 
+### AdminAllEventsFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminAllEventsFragment** | - Allows administrators to view all events | - EventListAdapter<br>- EventRepository<br>- AdminEntrantFragment |
+
 ### AdminEditProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
@@ -220,7 +225,27 @@
 |------------|----------------------|-------------------|
 | **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- ProfileRepository<br>- AdminEditProfileFragment<br>- ProfileFragment<br>- AdminEntrantAdapter<br>- AdminGate |
 
+### AdminEventImagesAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminEventImagesAdapter** | - Adapter for images | - AdminEventImagesFragment |
+
+### AdminEventImagesFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminEventImagesFragment** | - Fragment for admin to view all images | - AdminEventImagesAdapter<br>- EventRepository|
+
 ### AdminGate
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- ProfileRepository<br>- RepositoryProvider<br>- AdminEntrantFragment<br>- EventDetailFragment |
+
+### AdminNotificationAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminNotificationAdapter** | - Adapter for notifications for admin | - AdminNotificationsFragment |
+
+### AdminNotificationsFragment 
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **AdminNotificationsFragment ** | - Fragment for admins to view all notifications | - AdminNotificationAdapter<br>- NotificationRepository |
