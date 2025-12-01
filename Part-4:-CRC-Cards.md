@@ -1,9 +1,8 @@
-**# NOT finished yet**
 ### Core Entities
 ### Event
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **Event** | - Hold event info: id, title, organizer name, description, venue, schedule, capacity, spots remaining, status, registration window<br>- Expose computed status (`REG_OPEN`, `REG_CLOSED`, `DRAWN`, `FINALIZED`)<br>- Stores waiting list & attendees list | - RegistrationWindow<br>- FirebaseEventRepository<br>- ImageAsset |
+| **Event** | - Hold event info: id, title, organizer id and name, description, venue, schedule, capacity, spots remaining, status, registration window<br>- Expose computed status (`REG_OPEN`, `REG_CLOSED`, `DRAWN`, `FINALIZED`)<br>- Stores waiting list & attendees list<br>- Expose computed tag(`ART`, `MUSIC`, `EDUCATION`, `SPORTS`, `PARTY`) | - EventRepository<br>- WaitingListController |
 
 ### RegistrationWindow
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -13,12 +12,36 @@
 ### Profile
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **Profile** | - Store user info (name, email, phone, deviceId, preferences, history, role)<br>- Manages the updating of the users information  | - FirebaseProfileRepository |
+| **Profile** | - Store user info (name, email, phone, deviceId, preferences, history, role)<br>- Manages the updating of the users information  | - ProfileRepository |
 
 ### LotterySystem
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **LotterySystem** | - Randomly draw N entrants from winning selection<br>- Redraw replacements |  |
+
+
+---
+
+# Controllers & Services
+### MainActivity
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **MainActivity** | - Populates the event and profile repositories<br>- Initializes and sets up project | - WelcomeFragment<br>- ProfileFragment<br>- EntrantEventListFragment<br>- FProfileRepository<br>- PushNotificationService |
+
+### WaitingListController
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Checks if users are in the waiting list | - Event<br>- EventRepository<br>- ProfileRepository |
+
+### EventFilter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventFilter** | - Return if events match the applied filter | - Event<br>- EventFilterFragment|
+
+### EventTimeValidator
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventTimeValidator** | - Checks if event's registarion period is valid | - Event<br>- CreateEventFragment|
 
 ### InvitationService
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -28,83 +51,80 @@
 ### PushNotificationService
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **PushNotificationService** | - Send win/lose notifications<br>- Send messages to entrants<br>- Respect opt-outs | - InvitationService |
+| **PushNotificationService** | - Send win/lose notifications<br>- Send messages to entrants<br>- Respect opt-outs | - InvitationService<br>- NotificationData |
 
-### ImageAsset
+### QRScanner
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ImageAsset** | - Store uploaded poster metadata (id, mimeType, storagePath)<br>- Retrieve or delete poster | - ImageStorage |
-
----
-
-# Controllers & Services
-### MainActivity
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **MainActivity** | - Populates the event and profile repositories<br>- Initializes and sets up project | - WelcomeFragment<br>- ProfileFragment<br>- EntrantEventListFragment<br>- FirebaseEventRepository<br>- FirebaseProfileRepository |
-
-### WaitingListController
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **WaitingListController** | - Join/leave waiting list<br>- Enforce entrant limits<br>- Count entrants and show map view<br>- Checks if users are in the waiting list | - Event<br>- GeoService<br>- FirebaseEventRepository<br>- FirebaseProfileRepository |
-
-### QRCodeService
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **QRCodeService** | - Generate/parse QR codes for events<br>- Handle scanned links | - Event<br>- ImageStorage |
-
-### GeoService
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **GeoService** | - Retrieve and verify entrant location<br>- Enforce geolocation requirements | - Event<br>- WaitingListController |
-
-### DeviceIdentityService
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **DeviceIdentityService** | - Generate unique device identity<br>- Provide token for login-free sessions | - Profile<br>- FirebaseProfileRepository |
+| **QRScanner** | - Scan QR codes and redirect to event | - EventRepository<br>- EntrantEventListFragment<br>- MyEventsFragment<br>- ProfileFragment |
 
 ---
 
 # Persistence
 
+### EventRepository
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventRepository** | - CRUD for events<br>- Query and export data (CSV) | - Event |
+
+### ProfileRepository
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **ProfileRepository** | - CRUD for all profiles<br>- Handles login and role hierarchy separation | - Profile |
+
 ### FirebaseEventRepository
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **FirebaseEventRepository** | - CRUD for events, waiting lists<br>- Query and export data (CSV) | - Event |
+| **FirebaseEventRepository** | - CRUD for events in Firebase<br>- Query and export data (CSV) | - Event<br>- EventRepository |
 
 ### FirebaseProfileRepository
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **FirebaseProfileRepository** | - CRUD for all profiles<br>- Handles login and role hierarchy separation | - Profile |
-
-### ImageStorage
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **ImageStorage** | - Upload, retrieve, and delete event posters<br>- List and filter images for admin | - ImageAsset<br>- Event |
+| **FirebaseProfileRepository** | - CRUD for all profiles in Firebase<br>- Handles login and role hierarchy separation | - Profile<br>- ProfileRepository |
 
 ### RepositoryProvider
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
 | **RepositoryProvider** | - Enables swapping of both repositories for convenience | - FirebaseEventRepository<br>- FirebaseProfileRepository |
 
+### NotificationData
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **NotificationData** | - Store notification date | - PushNotificationService|
+
 ---
 
 # Entrant Fragments & States
 
+### CreateEventFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **CreateEventFragment** | - Creates new events | - Event<br>- FirebaseEventRepository<br>- EventTimeValidator |
+
+### EntrantAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EntrantAdapter** | - RecyclerView adapter for entrant profiles | - Profile |
+
 ### EntrantEventListFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **EntrantEventListFragment** | - Displays home feed that shows all the joinable events | - Event<br>- EventListAdapter<br>- MainActivity<br>- WelcomeFragment<br>- ProfileFragment<br>- EventDetailFragment|
+| **EntrantEventListFragment** | - Displays home feed that shows all the joinable events | - Event<br>- EventListAdapter<br>- MainActivity<br>- ProfileFragment<br>- EventDetailFragment<br>- QRScanner|
 
 ### EventDetailFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **EventDetailFragment** | - Displays the details for the specific event clicked<br>- Deletion of event and join/leave event | - Event<br>- EntrantEventListFragment<br>- FirebaseEventRepository |
+| **EventDetailFragment** | - Displays the details for the specific event clicked<br>- Deletion of event and join/leave event | - Event<br>- EntrantEventListFragment<br>- FirebaseEventRepository<br>- FirebaseProfileRepository<br>- WaitingListController |
+
+### EventFilterFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **EventFilterFragment** | - Filter events based on user specifications | - Event<br>- EntrantEventListFragment<br>- EventFilter |
 
 ### EventListAdapter
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **EventListAdapter** | - Recycler adapter for the display of all the events list | - Event<br>- EntrantEventListFragment |
+| **EventListAdapter** | - Recycler adapter for the display of all the events list | - Event<br>- EntrantEventListFragment<br>- ProfileRepository|
 
 ### EventListUiState
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -114,7 +134,7 @@
 ### MyEventsFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **MyEventsFragment** | - Displays the fragment that shows the events that the user has joined | - Event<br>- EntrantEventListFragment<br>- EventDetailFragment |
+| **MyEventsFragment** | - Displays the fragment that shows the events that the user has joined | - Event<br>- EventListAdapter<br>- EntrantEventListFragment<br>- EventDetailFragment<br>- QRScanner |
 
 ### ProfileEditFragment
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -124,7 +144,7 @@
 ### ProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- MainActivity |
+| **ProfileFragment** | - Displays the fragment of the profile home page | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- MainActivity<br>- QRScanner|
 
 ### ProfileGuidelinesFragment
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -136,17 +156,32 @@
 |------------|----------------------|-------------------|
 | **ProfileUiState** | - Value object backing the profile feed and the states of ui for the profile | - Profile<br>- ProfileFragment |
 
+### SendNotificationFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **SendNotificationFragment** | - Handles the sending of notifications | - Profile<br>- FirebaseProfileRepository<br>- EntrantAdapter<br>- Event |
+
+### WaitingListAdapter
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **WaitingListAdapter** | - Recycler adapter for the display of users in a waiting list | - Profile<br>- WaitingListFragment|
+
+### WaitingListFragment
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **WaitingListFragment** | - Displays the fragment of the waiting list | - Profile<br>- ProfileRepository<br>- WaitingListAdapter<br>- Event<br>- EventRepository|
+
 ### WelcomeFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **WelcomeFragment** | - Displays the fragment of the welcome page<br>- Handles auto login if user already register<br>- Registers new users | - FirebaseProfileRepository<br>- MainActivity<br>- EntrantEventListFragment<br>- ProfileFragment<br>- AdminEntrantFragment |
+| **WelcomeFragment** | - Displays the fragment of the welcome page<br>- Handles auto login if user already register<br>- Registers new users | - ProfileRepository<br>- MainActivity<br>- EntrantEventListFragment<br>- ProfileFragment<br>- AdminEntrantFragment |
 
 # Admin Fragments & States
 
 ### AdminEditProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEntrantFragment |
+| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information and role<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEntrantFragment <br>- FragmentEditProfileFragment |
 
 ### AdminEntrantAdapter
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -156,7 +191,7 @@
 ### AdminEntrantsFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEditProfileFragment |
+| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- AdminEditProfileFragment<br>- AdminEntrantAdapter |
 
 ### AdminGate
 | **Class** | **Responsibilities** | **Collaborators** |
