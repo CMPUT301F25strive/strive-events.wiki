@@ -14,10 +14,10 @@ We got together in the lab session on Nov. 4th. There we discussed how we would 
 We got together in Rutherford library on Nov. 6th to finish the last parts of part 3 of the project. Working together we managed to finish most of the project getting a working UI and backend for Registration, Profile settings and viewing Events as well as some more unit testing. This work was done collectively with everyone participating.
 ### Part 4
 ### Week 4: November 8th to November 10th 2025
-Reading Week
+Reading Week, continuing modifying the app from part 3.
 
 ### Week 5: November 11th to November 17th 2025
-Reading Week
+Reading Week, reviewing the feedback and some issues for part 3.
 
 ### Week 6: November 18th to November 24th 2025
 We got together in the lab session on Nov. 18th. There we discussed how we would continue to finish part 4 of the project and reviewed the feedback we received on part 3. Jack got QR code generation working on event creation as well as QR code scanning. Willam implemented the event filter, updated the event creation fragment and made many important modifications like enforcement for an event's lifecycle.
