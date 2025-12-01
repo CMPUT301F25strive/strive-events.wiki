@@ -176,6 +176,13 @@
 |------------|----------------------|-------------------|
 | **WelcomeFragment** | - Displays the fragment of the welcome page<br>- Handles auto login if user already register<br>- Registers new users | - ProfileRepository<br>- MainActivity<br>- EntrantEventListFragment<br>- ProfileFragment<br>- AdminEntrantFragment |
 
+# Organizer 
+
+### OrganizerGate
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **OrganizerGate** | - Utility to determine if the current device belongs to an organizer| - Profile<br>- ProfileRepository<br>- RepositoryProvider<br>- EventDetailFragment |
+
 # Admin Fragments & States
 
 ### AdminEditProfileFragment
