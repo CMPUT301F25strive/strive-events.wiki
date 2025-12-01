@@ -4,11 +4,6 @@
 |------------|----------------------|-------------------|
 | **Event** | - Hold event info: id, title, organizer id and name, description, venue, schedule, capacity, spots remaining, status, registration window<br>- Expose computed status (`REG_OPEN`, `REG_CLOSED`, `DRAWN`, `FINALIZED`)<br>- Stores waiting list & attendees list<br>- Expose computed tag(`ART`, `MUSIC`, `EDUCATION`, `SPORTS`, `PARTY`) | - EventRepository<br>- WaitingListController |
 
-### RegistrationWindow
-| **Class** | **Responsibilities** | **Collaborators** |
-|------------|----------------------|-------------------|
-| **RegistrationWindow** | - Store `openAt`, `closeAt`<br>- Validate if current date is within window | - Event |
-
 ### Profile
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
@@ -46,7 +41,7 @@
 ### InvitationService
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **InvitationService** | - Manage acceptance/decline<br>- Sends out notifications to the winning candidates | - PushNotificationService<br>- FirebaseEventRepository<br>- FirebaseProfileRepository |
+| **InvitationService** | - Manage acceptance/decline<br>- Sends out notifications to the winning candidates | - PushNotificationService<br>- EventRepository<br>- ProfileRepository |
 
 ### PushNotificationService
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -178,6 +173,11 @@
 
 # Organizer 
 
+### OrganizerAccessCache
+| **Class** | **Responsibilities** | **Collaborators** |
+|------------|----------------------|-------------------|
+| **OrganizerAccessCache** | - Utility to set organizer permissions| - Profile<br>- OrganizerGate<br>- EventDetailFragment |
+
 ### OrganizerGate
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
@@ -188,7 +188,7 @@
 ### AdminEditProfileFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information and role<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- FirebaseProfileRepository<br>- FirebaseEventRepository<br>- AdminEntrantFragment <br>- FragmentEditProfileFragment |
+| **AdminEditProfileFragment** | - Allows administrators to edit another entrant's profile information and role<br>- Handles save/deletion of update on profile or deletion respectively | - Profile<br>- ProfileRepository<br>- AdminEntrantFragment <br>- FragmentEditProfileFragment |
 
 ### AdminEntrantAdapter
 | **Class** | **Responsibilities** | **Collaborators** |
@@ -198,9 +198,9 @@
 ### AdminEntrantsFragment
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- FirebaseProfileRepository<br>- AdminEditProfileFragment<br>- AdminEntrantAdapter |
+| **AdminEntrantsFragment** | - Displays admin-only screen<br>- Lists all entrants profiles for moderation | - Profile<br>- ProfileRepository<br>- AdminEditProfileFragment<br>- ProfileFragment<br>- AdminEntrantAdapter<br>- AdminGate |
 
 ### AdminGate
 | **Class** | **Responsibilities** | **Collaborators** |
 |------------|----------------------|-------------------|
-| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- FirebaseProfileRepository<br>- RepositoryProvider<br>- AdminEntrantFragment<br>- EventDetailFragment |
+| **AdminGate** | - Utility to determine if the current device belongs to an admin | - Profile<br>- ProfileRepository<br>- RepositoryProvider<br>- AdminEntrantFragment<br>- EventDetailFragment |
