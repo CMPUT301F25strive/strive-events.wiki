@@ -20,7 +20,7 @@ Reading Week
 Reading Week
 
 ### Week 6: November 18th to November 24th 2025
-We got together in the lab session on Nov. 18th. There we discussed how we would continue to finish part 4 of the project and reviewed the feedback we received on part 3. Jack got QR code generation working on event creation as well as QR code scanning.
+We got together in the lab session on Nov. 18th. There we discussed how we would continue to finish part 4 of the project and reviewed the feedback we received on part 3. Jack got QR code generation working on event creation as well as QR code scanning. Willam implemented the event filter, updated the event creation fragment and made many important modifications like enforcement for an event's lifecycle.
 
 ### Week 7: November 25th to December 1st 2025
-We got together in the lab session on Nov. 25th. There we discussed how we would finish part 4 of the project and divided up all remaining backlog items. Jack added additional QR code functionality as well as updating both the UML and CRC cards. 
+We got together in the lab session on Nov. 25th. There we discussed how we would finish part 4 of the project and divided up all remaining backlog items. Jack added additional QR code functionality as well as updating both the UML and CRC cards. Willam modified the out-dated lottery system and connected it to our app.
